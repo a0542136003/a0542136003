@@ -1,0 +1,66 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 40 45% 96%;
+    --foreground: 20 30% 14%;
+    --card: 40 50% 99%;
+    --card-foreground: 20 30% 14%;
+    --popover: 40 50% 99%;
+    --popover-foreground: 20 30% 14%;
+    --primary: 13 58% 34%;
+    --primary-foreground: 40 45% 97%;
+    --secondary: 38 35% 90%;
+    --secondary-foreground: 20 30% 18%;
+    --muted: 38 30% 91%;
+    --muted-foreground: 24 12% 42%;
+    --accent: 88 28% 34%;
+    --accent-foreground: 40 45% 97%;
+    --destructive: 0 72% 45%;
+    --destructive-foreground: 40 45% 97%;
+    --border: 34 25% 84%;
+    --input: 34 25% 84%;
+    --ring: 13 58% 34%;
+    --radius: 0.9rem;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    background-image: radial-gradient(
+        ellipse at top,
+        hsl(40 55% 97%),
+        transparent 60%
+      ),
+      repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 34px,
+        hsl(34 30% 92% / 0.5) 34px,
+        hsl(34 30% 92% / 0.5) 35px
+      );
+  }
+}
+
+@layer utilities {
+  .scrollbar-none {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
