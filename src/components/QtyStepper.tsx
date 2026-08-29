@@ -8,15 +8,30 @@ export function QtyStepper({
   onRemove,
   addLabel,
   size = "md",
+  compact = false,
 }: {
   qty: number
   onAdd: () => void
   onRemove: () => void
   addLabel: string
   size?: "md" | "sm"
+  /** Icon-only add button — for tight rows like the sides list. */
+  compact?: boolean
 }) {
   const h = size === "md" ? "h-10" : "h-8"
   if (qty === 0) {
+    if (compact) {
+      return (
+        <Button
+          onClick={onAdd}
+          size="icon"
+          className="h-9 w-9 rounded-full"
+          aria-label={addLabel}
+        >
+          <Plus />
+        </Button>
+      )
+    }
     return (
       <Button
         onClick={onAdd}

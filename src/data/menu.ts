@@ -17,6 +17,8 @@ export interface MenuItem {
   description?: Localized
   variants?: MenuVariant[]
   tags?: ("hit" | "veg" | "small")[]
+  /** Remote photo candidates, tried in order; the SVG illustration is the final fallback. */
+  photos?: string[]
 }
 
 export interface Category {
@@ -582,5 +584,58 @@ export const menuItems: MenuItem[] = [
     },
   },
 ]
+
+/**
+ * Real dish photos, hotlinked at runtime (nothing is bundled).
+ * Primary source: loremflickr.com, which serves real, keyword-tagged Flickr
+ * food photos — `?lock=` pins a stable photo per URL. Secondary: a few
+ * well-known Unsplash food photos as generic fallbacks. Every candidate is
+ * tried in order via onError; if all fail (e.g. offline), the hand-drawn
+ * SVG illustration takes over, so a dish never shows a broken image.
+ * A local file at /images/<item-id>.jpg always wins over all of these.
+ */
+const lf = (tags: string, lock: number) =>
+  `https://loremflickr.com/800/600/${tags}?lock=${lock}`
+const us = (id: string) =>
+  `https://images.unsplash.com/${id}?w=800&q=60&fm=jpg&fit=crop`
+
+const photoSources: Record<string, string[]> = {
+  "soup-veg": [lf("soup,cream", 101), us("photo-1547592166-23ac45744acd")],
+  "soup-bouillon": [lf("soup,broth", 102), lf("soup", 202)],
+  "salad-buffet": [lf("salad,plate", 103), us("photo-1512621776951-a57141f2eefd")],
+  kaesespaetzle: [lf("spaetzle", 104), lf("cheese,noodles", 204)],
+  "wurstsalat-einfach": [lf("sausage,salad", 105), lf("wurstsalat", 205)],
+  "wurstsalat-garniert": [lf("wurstsalat", 106), lf("sausage,salad", 206)],
+  ravioli: [lf("ravioli", 107), lf("pasta,sauce", 207)],
+  kalbsbratwurst: [lf("bratwurst", 108), lf("sausage,grill", 208)],
+  iddaburgschnitzel: [lf("schnitzel,sauce", 109), lf("schnitzel", 209)],
+  "schnitzel-paniert": [lf("schnitzel,fries", 110), lf("schnitzel", 210)],
+  geschnetzeltes: [lf("geschnetzeltes", 111), lf("pork,stew", 211)],
+  burgspiess: [lf("shishkebab", 112), lf("skewer,grill", 212)],
+  entrecote: [lf("entrecote", 113), us("photo-1600891964092-4316c288032e")],
+  "cb-standard": [lf("cordonbleu", 114), lf("cordon,bleu", 214)],
+  "cb-vampir": [lf("cordon,bleu", 115), lf("cordonbleu", 215)],
+  "cb-hebdifescht": [lf("cordon,bleu", 116), lf("cordonbleu", 216)],
+  "cb-senior": [lf("cordonbleu", 117), lf("cordon,bleu", 217)],
+  "cb-jaeger": [lf("cordon,bleu", 118), lf("cordonbleu", 218)],
+  "cb-bauern": [lf("cordonbleu", 119), lf("cordon,bleu", 219)],
+  "cb-appenzeller": [lf("cordon,bleu", 120), lf("cordonbleu", 220)],
+  "cb-walliser": [lf("cordonbleu", 121), lf("cordon,bleu", 221)],
+  "cb-martina": [lf("cordon,bleu", 122), lf("cordonbleu", 222)],
+  "cb-kalb": [lf("cordonbleu", 123), lf("cordon,bleu", 223)],
+  "cb-bayerin": [lf("cordon,bleu", 124), lf("cordonbleu", 224)],
+  "fit-zander": [lf("fried,fish,fillet", 125), lf("fish,salad", 225)],
+  "fit-schnitzel": [lf("schnitzel,salad", 126), lf("schnitzel", 226)],
+  "fit-rind": [lf("steak,salad", 127), us("photo-1544025162-d76694265947")],
+  "fit-poulet": [lf("chicken,breast", 128), lf("grilled,chicken", 228)],
+  "side-fries": [lf("french,fries", 129), lf("fries", 229)],
+  "side-country": [lf("potato,wedges", 130), lf("roast,potatoes", 230)],
+  "side-veg": [lf("steamed,vegetables", 131), lf("vegetables,plate", 231)],
+  "side-fitness": [lf("salad,bowl", 132), us("photo-1512621776951-a57141f2eefd")],
+}
+
+for (const item of menuItems) {
+  item.photos = photoSources[item.id]
+}
 
 export const itemById = new Map(menuItems.map((i) => [i.id, i]))

@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from "react"
 import { Info } from "lucide-react"
 import { CartBar } from "@/components/CartSheet"
-import { MenuItemCard } from "@/components/MenuItemCard"
+import { MenuItemCard, SideRow } from "@/components/MenuItemCard"
+import { Separator } from "@/components/ui/separator"
 import { categories, menuItems } from "@/data/menu"
 import { LANGS, ui, type Lang } from "@/i18n"
 import { cn } from "@/lib/utils"
@@ -11,7 +12,7 @@ function LanguageSwitcher() {
   const { lang, setLang } = useApp()
   return (
     <div
-      className="flex items-center gap-0.5 rounded-full border bg-card p-0.5 shadow-sm"
+      className="inline-flex items-center rounded-full border border-primary/25 bg-card p-1"
       role="radiogroup"
       aria-label={ui.language[lang]}
     >
@@ -22,14 +23,13 @@ function LanguageSwitcher() {
           aria-checked={lang === l.code}
           onClick={() => setLang(l.code as Lang)}
           className={cn(
-            "flex items-center gap-1 rounded-full px-2.5 py-1.5 text-xs font-semibold uppercase transition-colors",
+            "rounded-full px-3.5 py-1.5 text-xs font-semibold uppercase tracking-widest transition-colors active:scale-[0.96]",
             lang === l.code
-              ? "bg-primary text-primary-foreground shadow"
-              : "text-muted-foreground hover:bg-secondary"
+              ? "bg-primary text-primary-foreground"
+              : "text-muted-foreground hover:text-foreground"
           )}
           title={l.label}
         >
-          <span aria-hidden="true">{l.flag}</span>
           {l.code}
         </button>
       ))}
@@ -39,10 +39,14 @@ function LanguageSwitcher() {
 
 function GasthausMark() {
   return (
-    <svg viewBox="0 0 48 48" className="h-10 w-10 sm:h-12 sm:w-12" aria-hidden="true">
-      <circle cx="24" cy="24" r="23" fill="hsl(13 58% 34%)" />
-      <path d="M24 9l13 10v19h-8V26h-10v12h-8V19z" fill="hsl(40 45% 96%)" />
-      <rect x="21" y="14" width="6" height="5" rx="1" fill="hsl(13 58% 34%)" />
+    <svg
+      viewBox="0 0 44 44"
+      className="h-11 w-11 shrink-0 sm:h-14 sm:w-14"
+      aria-hidden="true"
+    >
+      <rect x="1.5" y="1.5" width="41" height="41" rx="10" fill="none" stroke="hsl(155 32% 22%)" strokeWidth="1.5" />
+      <path d="M22 9l13 10v16h-8V24H17v11H9V19z" fill="hsl(155 32% 22%)" />
+      <rect x="19" y="13" width="6" height="4.5" rx="0.75" fill="hsl(50 36% 96%)" />
     </svg>
   )
 }
@@ -50,20 +54,25 @@ function GasthausMark() {
 function Header() {
   const { lang } = useApp()
   return (
-    <header className="border-b bg-card/80 backdrop-blur-sm">
-      <div className="container flex flex-col gap-3 py-4 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex items-center gap-3">
-          <GasthausMark />
-          <div>
-            <h1 className="font-serif text-2xl font-bold leading-tight sm:text-3xl">
-              {ui.restaurantName[lang]}
-            </h1>
-            <p className="text-xs text-muted-foreground sm:text-sm">
-              {ui.tagline[lang]}
-            </p>
+    <header className="border-b-2 border-double border-primary/30">
+      <div className="container pb-6 pt-7 sm:pb-9 sm:pt-10">
+        <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+          <div className="flex items-start gap-4">
+            <GasthausMark />
+            <div>
+              <p className="mb-1 text-[11px] font-semibold uppercase tracking-[0.28em] text-primary sm:text-xs">
+                Gasthaus
+              </p>
+              <h1 className="font-serif text-4xl font-semibold italic leading-none tracking-tight sm:text-6xl">
+                St. Iddaburg
+              </h1>
+              <p className="mt-2.5 max-w-md text-sm leading-relaxed text-muted-foreground">
+                {ui.tagline[lang]}
+              </p>
+            </div>
           </div>
+          <LanguageSwitcher />
         </div>
-        <LanguageSwitcher />
       </div>
     </header>
   )
@@ -74,28 +83,26 @@ function CategoryNav({ active }: { active: string }) {
   const navRef = useRef<HTMLElement>(null)
 
   useEffect(() => {
-    const el = navRef.current?.querySelector<HTMLElement>(
-      `[data-cat="${active}"]`
-    )
+    const el = navRef.current?.querySelector<HTMLElement>(`[data-cat="${active}"]`)
     el?.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" })
   }, [active])
 
   return (
     <nav
       ref={navRef}
-      className="sticky top-0 z-30 border-b bg-background/90 backdrop-blur-md"
+      className="sticky top-0 z-30 border-b bg-background/85 backdrop-blur-md"
     >
-      <div className="container flex gap-2 overflow-x-auto py-2.5 scrollbar-none">
+      <div className="container flex gap-1.5 overflow-x-auto py-2.5 scrollbar-none">
         {categories.map((cat) => (
           <a
             key={cat.id}
             data-cat={cat.id}
             href={`#${cat.id}`}
             className={cn(
-              "shrink-0 whitespace-nowrap rounded-full border px-4 py-2 text-sm font-medium transition-colors",
+              "shrink-0 whitespace-nowrap rounded-full px-4 py-2 text-sm font-medium transition-colors active:scale-[0.97]",
               active === cat.id
-                ? "border-primary bg-primary text-primary-foreground shadow"
-                : "border-input bg-card text-muted-foreground hover:bg-secondary"
+                ? "bg-primary text-primary-foreground"
+                : "text-muted-foreground hover:bg-secondary hover:text-foreground"
             )}
           >
             {cat.label[lang]}
@@ -106,47 +113,63 @@ function CategoryNav({ active }: { active: string }) {
   )
 }
 
+function SectionHeading({
+  title,
+  count,
+}: {
+  title: string
+  count: number
+}) {
+  return (
+    <div className="mb-5 flex items-baseline gap-4">
+      <h2 className="shrink-0 font-serif text-2xl font-semibold italic tracking-tight sm:text-3xl">
+        {title}
+      </h2>
+      <Separator className="flex-1 translate-y-[-0.35em] self-end bg-primary/25" />
+      <span className="shrink-0 text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground tabular-nums">
+        {count}
+      </span>
+    </div>
+  )
+}
+
 function MenuSections() {
   const { lang } = useApp()
   return (
-    <main className="container flex flex-col gap-10 pb-40 pt-6">
+    <main className="container flex flex-col gap-12 pb-44 pt-8 sm:gap-16">
       {categories.map((cat) => {
         const items = menuItems.filter((i) => i.category === cat.id)
         return (
-          <section key={cat.id} id={cat.id} className="scroll-mt-20" data-section>
-            <div className="mb-4 flex items-end justify-between gap-3">
-              <h2 className="font-serif text-2xl font-bold sm:text-3xl">
-                {cat.label[lang]}
-              </h2>
-              <span className="mb-1 shrink-0 text-xs font-medium uppercase tracking-wider text-muted-foreground">
-                {items.length} {items.length === 1 ? ui.item[lang] : ui.items[lang]}
-              </span>
-            </div>
+          <section key={cat.id} id={cat.id} className="scroll-mt-16" data-section>
+            <SectionHeading title={cat.label[lang]} count={items.length} />
             {cat.noteKey && (
-              <p className="mb-4 flex items-start gap-2 rounded-xl border border-accent/30 bg-accent/10 px-3.5 py-2.5 text-sm text-accent-foreground/90 text-foreground/80">
-                <Info className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
+              <p className="mb-5 flex max-w-2xl items-start gap-2.5 text-sm leading-relaxed text-muted-foreground">
+                <Info className="mt-0.5 h-4 w-4 shrink-0 text-primary" strokeWidth={2} />
                 {ui[cat.noteKey][lang]}
               </p>
             )}
-            <div
-              className={cn(
-                "grid gap-4",
-                cat.id === "sides"
-                  ? "grid-cols-2 lg:grid-cols-4"
-                  : "sm:grid-cols-2 lg:grid-cols-3"
-              )}
-            >
-              {items.map((item) => (
-                <MenuItemCard key={item.id} item={item} />
-              ))}
-            </div>
+            {cat.id === "sides" ? (
+              <div className="max-w-2xl divide-y divide-border border-y">
+                {items.map((item, i) => (
+                  <SideRow key={item.id} item={item} index={i} />
+                ))}
+              </div>
+            ) : (
+              <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+                {items.map((item, i) => (
+                  <MenuItemCard key={item.id} item={item} index={i} />
+                ))}
+              </div>
+            )}
           </section>
         )
       })}
 
-      <footer className="mt-4 rounded-2xl border bg-card px-5 py-6 text-center">
-        <p className="font-serif text-lg font-semibold">{ui.bonAppetit[lang]}</p>
-        <p className="mx-auto mt-2 max-w-xl text-xs leading-relaxed text-muted-foreground">
+      <footer className="border-t-2 border-double border-primary/30 pt-8 text-center">
+        <p className="font-serif text-lg font-semibold italic">
+          {ui.bonAppetit[lang]}
+        </p>
+        <p className="mx-auto mt-3 max-w-xl text-xs leading-relaxed text-muted-foreground">
           {ui.allergenNote[lang]}
         </p>
       </footer>
@@ -175,7 +198,7 @@ export default function App() {
   }, [])
 
   return (
-    <div className="min-h-dvh">
+    <div className="mx-auto min-h-[100dvh] max-w-[1400px]">
       <Header />
       <CategoryNav active={active} />
       <MenuSections />

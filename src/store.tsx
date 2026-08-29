@@ -60,9 +60,6 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [lang, setLangState] = useState<Lang>(() => {
     const stored = load<string>("iddaburg-lang", "")
     if (stored === "en" || stored === "de" || stored === "fr") return stored
-    const nav = typeof navigator !== "undefined" ? navigator.language : "de"
-    if (nav.startsWith("fr")) return "fr"
-    if (nav.startsWith("en")) return "en"
     return "de"
   })
   const [cart, setCart] = useState<Record<string, number>>(() =>

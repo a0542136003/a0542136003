@@ -1,9 +1,9 @@
 export type Lang = "en" | "de" | "fr"
 
-export const LANGS: { code: Lang; label: string; flag: string }[] = [
-  { code: "de", label: "Deutsch", flag: "🇨🇭" },
-  { code: "en", label: "English", flag: "🇬🇧" },
-  { code: "fr", label: "Français", flag: "🇫🇷" },
+export const LANGS: { code: Lang; label: string }[] = [
+  { code: "de", label: "Deutsch" },
+  { code: "en", label: "English" },
+  { code: "fr", label: "Français" },
 ]
 
 export type Localized = Record<Lang, string>

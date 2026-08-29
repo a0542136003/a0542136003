@@ -10,7 +10,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet"
-import { DishArt } from "@/components/DishArt"
+import { DishImage } from "@/components/DishImage"
 import { QtyStepper } from "@/components/QtyStepper"
 import { ui } from "@/i18n"
 import { cn, formatChf } from "@/lib/utils"
@@ -84,13 +84,11 @@ export function CartBar() {
               <ul className="divide-y">
                 {lines.map((line) => (
                   <li key={line.key} className="flex items-center gap-3 py-3">
-                    <div className="h-14 w-14 shrink-0 overflow-hidden rounded-xl border">
-                      <DishArt
-                        art={line.item.art}
-                        uid={`cart-${line.key.replace(/[^a-z0-9-]/gi, "")}`}
-                        className="h-full w-full"
-                      />
-                    </div>
+                    <DishImage
+                      item={line.item}
+                      uid={`cart-${line.key.replace(/[^a-z0-9-]/gi, "")}`}
+                      className="h-14 w-14 shrink-0 rounded-xl border"
+                    />
                     <div className="min-w-0 flex-1">
                       <p className="truncate text-sm font-semibold">
                         {line.item.name[lang]}

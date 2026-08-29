@@ -4,26 +4,29 @@
 
 @layer base {
   :root {
-    --background: 40 45% 96%;
-    --foreground: 20 30% 14%;
-    --card: 40 50% 99%;
-    --card-foreground: 20 30% 14%;
-    --popover: 40 50% 99%;
-    --popover-foreground: 20 30% 14%;
-    --primary: 13 58% 34%;
-    --primary-foreground: 40 45% 97%;
-    --secondary: 38 35% 90%;
-    --secondary-foreground: 20 30% 18%;
-    --muted: 38 30% 91%;
-    --muted-foreground: 24 12% 42%;
-    --accent: 88 28% 34%;
-    --accent-foreground: 40 45% 97%;
-    --destructive: 0 72% 45%;
-    --destructive-foreground: 40 45% 97%;
-    --border: 34 25% 84%;
-    --input: 34 25% 84%;
-    --ring: 13 58% 34%;
-    --radius: 0.9rem;
+    /* Parchment ground with a green bias toward the fir accent */
+    --background: 52 30% 93%;
+    --foreground: 160 22% 11%;
+    --card: 50 36% 96%;
+    --card-foreground: 160 22% 11%;
+    --popover: 50 36% 96%;
+    --popover-foreground: 160 22% 11%;
+    /* Fir green — the single accent */
+    --primary: 155 32% 22%;
+    --primary-foreground: 52 40% 95%;
+    --secondary: 52 22% 87%;
+    --secondary-foreground: 160 20% 15%;
+    --muted: 52 20% 88%;
+    --muted-foreground: 155 8% 38%;
+    --accent: 155 32% 22%;
+    --accent-foreground: 52 40% 95%;
+    /* Oxblood — semantic only (house hit, destructive) */
+    --destructive: 6 55% 36%;
+    --destructive-foreground: 52 40% 95%;
+    --border: 50 16% 80%;
+    --input: 50 16% 80%;
+    --ring: 155 32% 22%;
+    --radius: 1rem;
   }
 
   * {
@@ -37,18 +40,11 @@
 
   body {
     @apply bg-background text-foreground font-sans antialiased;
-    background-image: radial-gradient(
-        ellipse at top,
-        hsl(40 55% 97%),
-        transparent 60%
-      ),
-      repeating-linear-gradient(
-        45deg,
-        transparent,
-        transparent 34px,
-        hsl(34 30% 92% / 0.5) 34px,
-        hsl(34 30% 92% / 0.5) 35px
-      );
+  }
+
+  ::selection {
+    background: hsl(var(--primary) / 0.9);
+    color: hsl(var(--primary-foreground));
   }
 }
 
@@ -62,5 +58,53 @@
   }
   .pb-safe {
     padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  /* Classic menu-card dotted leader between dish name and price */
+  .leader {
+    flex: 1 1 auto;
+    min-width: 1.25rem;
+    margin: 0 0.4rem;
+    border-bottom: 2px dotted hsl(var(--border));
+    transform: translateY(-0.4em);
+  }
+
+  /* Staggered entrance for cards: --i is set per card */
+  .rise {
+    opacity: 0;
+    animation: rise 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    animation-delay: calc(var(--i, 0) * 55ms);
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .fade-in-img {
+    opacity: 0;
+    transition: opacity 0.5s ease;
+  }
+  .fade-in-img.is-loaded {
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rise {
+      animation: none;
+      opacity: 1;
+    }
+    .fade-in-img {
+      transition: none;
+      opacity: 1;
+    }
+    html {
+      scroll-behavior: auto;
+    }
   }
 }
